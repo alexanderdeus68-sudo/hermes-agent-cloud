@@ -7,7 +7,13 @@
     }
   },
   "postCreateCommand": "bash .devcontainer/install-hermes.sh",
-  "forwardPorts": [],
+  "forwardPorts": [9120],
+  "portsAttributes": {
+    "9120": {
+      "label": "Hermes Webapp",
+      "onAutoForward": "notify"
+    }
+  },
   "customizations": {
     "vscode": {
       "extensions": [
