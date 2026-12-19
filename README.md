@@ -24,7 +24,7 @@ You talk to it directly from your normal WhatsApp.
 
 You can also chat with Hermes in a browser instead of WhatsApp.
 
-Live link: https://scaling-space-halibut-5vx7g99wggp92j7q-9120.github.dev
+Live link: https://scaling-space-halibut-5vx7g99wggp92j7q-9120.app.github.dev
 
 - The link is private: GitHub asks you to sign in before it opens. Only you can use it.
 - It works only while this Codespace is running. When the Codespace stops, the link stops with it; if you recreate it, run the script again for the new link.
@@ -33,11 +33,10 @@ Live link: https://scaling-space-halibut-5vx7g99wggp92j7q-9120.github.dev
 - Sign in: open the link, then run `hermes webapp --no-open` in the Codespace terminal and open the one-time link it prints. Alternatively, set a password with `hermes webapp password` and sign in with it.
 - Keep the port private. Do not change it to public unless you want anyone with
   the link to reach your agent.
-- If the link shows "404 Nothing found", you may be using the old
-  `app.github.dev` URL, or port 9120 isn't forwarded yet. Rebuild the
-  Codespace (Code → Rebuild Container) so `forwardPorts` applies, or forward
-  9120 in the Ports tab and set it to private. The local webapp still works
-  at http://127.0.0.1:9120.
+- If the link shows "404 Nothing found", port 9120 isn't forwarded yet.
+  Forward it in the Ports tab (or rebuild the Codespace so `forwardPorts`
+  applies) and set it to private. The local webapp still works at
+  http://127.0.0.1:9120.
 
 ## Staying connected (less reconnecting)
 
