@@ -24,7 +24,7 @@ You talk to it directly from your normal WhatsApp.
 
 You can also chat with Hermes in a browser instead of WhatsApp.
 
-Live link: https://scaling-space-halibut-5vx7g99wggp92j7q-9120.app.github.dev
+Live link: https://scaling-space-halibut-5vx7g99wggp92j7q-9120.github.dev
 
 - The link is private: GitHub asks you to sign in before it opens. Only you can use it.
 - It works only while this Codespace is running. When the Codespace stops, the link stops with it; if you recreate it, run the script again for the new link.

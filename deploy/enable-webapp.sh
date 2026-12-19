@@ -31,8 +31,14 @@ for _ in $(seq 1 30); do
 done
 
 CODESPACE_NAME="${CODESPACE_NAME:-}"
-DOMAIN="${GITHUB_CODESPACE_PORT_FORWARDING_DOMAIN:-app.github.dev}"
-if [ -n "$CODESPACE_NAME" ]; then
+DOMAIN="${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-github.dev}"
+if [ -n "${CODESPACE_NAME:-}" ]; then
+  # app.github.dev can 404 on this Codespace; github.dev serves the forwarded port.
+  CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "https://${CODESPACE_NAME}-${PORT}.${DOMAIN}/" 2>/dev/null || echo 000)
+  case "$CODE" in
+    200|302|401|403) ;;
+    *) DOMAIN="github.dev" ;;
+  esac
   echo "Live link: https://${CODESPACE_NAME}-${PORT}.${DOMAIN}"
 else
   echo "Live link: http://localhost:${PORT} (forward this port in Codespaces)"
